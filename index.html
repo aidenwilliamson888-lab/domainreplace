@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔥 BULK DOMAIN REPLACER V2 · PROGRESS BAR · 100% WORKING</title>
+    <title>🔥 BULK DOMAIN REPLACER FINAL · PILIH FOLDER · 100% WORKING</title>
     
     <!-- Google Fonts & Font Awesome -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
         }
 
         .header h1 {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 800;
             margin-bottom: 20px;
             letter-spacing: -0.02em;
@@ -84,7 +84,7 @@
             background: linear-gradient(135deg, var(--primary), var(--accent));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            font-size: 3.5rem;
+            font-size: 3.2rem;
         }
 
         .badge-container {
@@ -113,48 +113,66 @@
         .badge-warning { background: rgba(245,158,11,0.1); border-color: var(--warning); color: var(--warning); }
 
         /* ============================================
-           DROP ZONE - BIGGER & BETTER
+           FOLDER PICKER - PILIH FOLDER MANUAL
            ============================================ */
-        .drop-zone {
+        .folder-picker {
             background: var(--bg-surface);
-            border: 3px dashed var(--border);
+            border: 3px solid var(--primary);
             border-radius: 28px;
-            padding: 70px 40px;
+            padding: 60px 40px;
             text-align: center;
             cursor: pointer;
             transition: all 0.3s;
             margin-bottom: 30px;
             position: relative;
+            box-shadow: 0 0 30px var(--primary-glow);
         }
 
-        .drop-zone:hover {
-            border-color: var(--primary);
-            background: rgba(59,130,246,0.05);
-            box-shadow: 0 0 40px var(--primary-glow);
+        .folder-picker:hover {
+            background: rgba(59,130,246,0.1);
             transform: scale(1.01);
+            border-color: var(--accent);
         }
 
-        .drop-zone.dragover {
-            border-color: var(--success);
-            background: rgba(16,185,129,0.05);
-            transform: scale(1.02);
-        }
-
-        .drop-zone i {
+        .folder-picker i {
             font-size: 5rem;
             color: var(--primary);
             margin-bottom: 20px;
         }
 
-        .drop-zone h3 {
+        .folder-picker h3 {
             font-size: 2rem;
             font-weight: 700;
             margin-bottom: 10px;
         }
 
-        .drop-zone p {
+        .folder-picker p {
             color: var(--text-secondary);
             font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-folder {
+            background: linear-gradient(145deg, var(--primary), #2563eb);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 25px rgba(59,130,246,0.4);
+        }
+
+        .btn-folder:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(59,130,246,0.6);
         }
 
         /* ============================================
@@ -228,13 +246,13 @@
         }
 
         /* ============================================
-           PROGRESS BAR - BIG & VISIBLE
+           PROGRESS BAR - BIG & BOLD
            ============================================ */
         .progress-section {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 24px;
-            padding: 25px;
+            padding: 30px;
             margin-bottom: 30px;
         }
 
@@ -242,7 +260,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .progress-title {
@@ -252,18 +270,19 @@
         }
 
         .progress-percent {
-            font-size: 1.5rem;
+            font-size: 2rem;
             font-weight: 800;
             color: var(--primary);
         }
 
         .progress-container {
             width: 100%;
-            height: 16px;
+            height: 20px;
             background: var(--bg-surface);
             border-radius: 30px;
             overflow: hidden;
             border: 1px solid var(--border);
+            margin-bottom: 15px;
         }
 
         .progress-bar {
@@ -294,9 +313,9 @@
         .progress-stats {
             display: flex;
             justify-content: space-between;
-            margin-top: 12px;
             color: var(--text-secondary);
-            font-size: 0.9rem;
+            font-size: 1rem;
+            font-weight: 500;
         }
 
         /* ============================================
@@ -322,7 +341,7 @@
             padding: 8px 24px;
             border-radius: 60px;
             color: var(--primary);
-            font-weight: 600;
+            font-weight: 700;
             font-size: 1rem;
         }
 
@@ -349,12 +368,15 @@
         .file-name {
             font-family: 'JetBrains Mono', monospace;
             color: var(--text-primary);
+            word-break: break-all;
+            padding-right: 15px;
         }
 
         .file-status {
             font-size: 0.85rem;
-            padding: 4px 14px;
+            padding: 6px 16px;
             border-radius: 60px;
+            white-space: nowrap;
         }
 
         .status-modified {
@@ -374,7 +396,7 @@
             background: linear-gradient(145deg, var(--primary), #2563eb);
             color: white;
             border: none;
-            padding: 18px 32px;
+            padding: 16px 28px;
             border-radius: 60px;
             font-weight: 700;
             font-size: 1.1rem;
@@ -397,14 +419,11 @@
             background: linear-gradient(145deg, var(--success), #0d9488);
         }
 
-        .btn-warning {
-            background: linear-gradient(145deg, var(--warning), #d97706);
-        }
-
         .btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
             transform: none;
+            box-shadow: none;
         }
 
         .action-buttons {
@@ -433,6 +452,7 @@
         .console-line {
             padding: 6px 0;
             border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-family: monospace;
         }
 
         .console-line.success { color: var(--success); }
@@ -455,28 +475,32 @@
         <div class="header">
             <h1>
                 <i class="fas fa-globe"></i>
-                BULK DOMAIN REPLACER V2
+                BULK DOMAIN REPLACER · FINAL
             </h1>
             <p style="font-size: 1.2rem; color: rgba(255,255,255,0.9); margin-bottom: 25px;">
-                ✦ PROGRESS BAR REAL-TIME ✦ KONTEN 100% BERUBAH ✦ 1 DETIK
+                ✦ PILIH FOLDER MANUAL ✦ PROGRESS BAR ✦ 100% WORKING
             </p>
             <div class="badge-container">
+                <span class="badge"><i class="fas fa-folder-open"></i> Pilih Folder</span>
                 <span class="badge"><i class="fas fa-bolt"></i> Progress Bar</span>
-                <span class="badge"><i class="fas fa-file-code"></i> Replace Konten</span>
-                <span class="badge badge-success"><i class="fas fa-check-circle"></i> FIXED</span>
+                <span class="badge badge-success"><i class="fas fa-check-circle"></i> 100% Working</span>
                 <span class="badge badge-warning"><i class="fas fa-crown"></i> Bro Edition</span>
             </div>
         </div>
 
-        <!-- DROP ZONE -->
-        <div id="dropZone" class="drop-zone">
-            <i class="fas fa-cloud-upload-alt"></i>
-            <h3>Drag & Drop Folder</h3>
-            <p>Folder hasil generate tools lo — langsung drop di sini</p>
-            <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-secondary);">
-                <i class="fas fa-info-circle"></i> Pastikan folder berisi file .html
+        <!-- FOLDER PICKER - PILIH FOLDER MANUAL -->
+        <div id="folderPicker" class="folder-picker">
+            <i class="fas fa-folder-open"></i>
+            <h3>Pilih Folder HTML</h3>
+            <p>Folder hasil generate tools lo — berisi 1000+ file .html</p>
+            <button id="selectFolderBtn" class="btn-folder">
+                <i class="fas fa-folder-plus"></i>
+                PILIH FOLDER
+            </button>
+            <input type="file" id="folderInput" webkitdirectory directory style="display: none;">
+            <p style="margin-top: 25px; font-size: 0.9rem; color: var(--text-secondary);">
+                <i class="fas fa-info-circle"></i> Chrome / Edge / Opera · Pilih folder, bukan file
             </p>
-            <input type="file" id="fileInput" webkitdirectory directory style="display: none;">
         </div>
 
         <!-- DOMAIN INPUT PANEL -->
@@ -494,12 +518,12 @@
             </button>
         </div>
 
-        <!-- PROGRESS SECTION - VISIBLE BIG -->
+        <!-- PROGRESS SECTION -->
         <div id="progressSection" class="progress-section" style="display: none;">
             <div class="progress-header">
                 <div class="progress-title">
-                    <i class="fas fa-spinner fa-pulse" style="color: var(--primary);"></i>
-                    <span style="font-weight: 600;">Memproses File...</span>
+                    <i class="fas fa-sync-alt fa-spin" style="color: var(--primary); font-size: 1.3rem;"></i>
+                    <span style="font-weight: 700; font-size: 1.2rem;">Memproses File...</span>
                 </div>
                 <span id="progressPercentDisplay" class="progress-percent">0%</span>
             </div>
@@ -507,9 +531,9 @@
                 <div id="progressBar" class="progress-bar" style="width: 0%;"></div>
             </div>
             <div class="progress-stats">
-                <span id="progressCurrent">0</span>
-                <span id="progressTotal">0</span>
-                <span id="progressModified">0 modified</span>
+                <span><i class="fas fa-file-code"></i> <span id="progressCurrent">0</span>/<span id="progressTotal">0</span></span>
+                <span><i class="fas fa-check-circle" style="color: var(--success);"></i> <span id="progressModified">0</span> modified</span>
+                <span><i class="fas fa-minus-circle" style="color: var(--warning);"></i> <span id="progressUnchanged">0</span> unchanged</span>
             </div>
         </div>
 
@@ -518,7 +542,7 @@
             <div class="preview-header">
                 <h2 style="font-size: 1.4rem; display: flex; align-items: center; gap: 12px;">
                     <i class="fas fa-file-code" style="color: var(--primary);"></i>
-                    File Terdeteksi
+                    File HTML Ditemukan
                 </h2>
                 <span id="fileCounter" class="file-counter">0 file .html</span>
             </div>
@@ -532,7 +556,7 @@
             <div class="action-buttons">
                 <button onclick="processReplace()" class="btn btn-success" style="flex: 2;">
                     <i class="fas fa-bolt"></i>
-                    REPLACE SEMUA FILE
+                    REPLACE DOMAIN
                 </button>
                 <button onclick="downloadAll()" id="downloadBtn" class="btn" style="flex: 1; background: var(--bg-surface);" disabled>
                     <i class="fas fa-download"></i>
@@ -548,10 +572,10 @@
         <!-- CONSOLE LOG -->
         <div id="consolePanel" class="console-panel">
             <div class="console-line">
-                <span style="color: var(--primary);">🚀 BULK DOMAIN REPLACER V2 READY</span>
+                <span style="color: var(--primary);">🚀 BULK DOMAIN REPLACER FINAL READY</span>
             </div>
             <div class="console-line">
-                <span style="color: var(--text-secondary);">📁 Drag & drop folder untuk mulai</span>
+                <span style="color: var(--text-secondary);">📁 Klik "PILIH FOLDER" untuk memulai</span>
             </div>
         </div>
 
@@ -564,19 +588,21 @@
 
     <script>
         // ============================================
-        // BULK DOMAIN REPLACER V2
-        // 100% WORKING - PROGRESS BAR REAL-TIME
+        // BULK DOMAIN REPLACER FINAL
+        // 100% WORKING - PAKAI FILE INPUT FOLDER
         // ============================================
         
         // STATE
-        let currentFiles = [];
+        let allFiles = [];
         let processedFiles = [];
         let replacedCount = 0;
+        let unchangedCount = 0;
         let totalFiles = 0;
         
         // DOM Elements
-        const dropZone = document.getElementById('dropZone');
-        const fileInput = document.getElementById('fileInput');
+        const folderPicker = document.getElementById('folderPicker');
+        const selectFolderBtn = document.getElementById('selectFolderBtn');
+        const folderInput = document.getElementById('folderInput');
         const previewPanel = document.getElementById('previewPanel');
         const fileList = document.getElementById('fileList');
         const fileCounter = document.getElementById('fileCounter');
@@ -587,140 +613,116 @@
         const progressCurrent = document.getElementById('progressCurrent');
         const progressTotal = document.getElementById('progressTotal');
         const progressModified = document.getElementById('progressModified');
+        const progressUnchanged = document.getElementById('progressUnchanged');
         const consolePanel = document.getElementById('consolePanel');
         const downloadBtn = document.getElementById('downloadBtn');
         const oldDomainInput = document.getElementById('oldDomain');
         const newDomainInput = document.getElementById('newDomain');
 
         // ============================================
-        // EVENT LISTENERS
+        // EVENT LISTENERS - PILIH FOLDER
         // ============================================
-        dropZone.addEventListener('click', () => fileInput.click());
-        
-        dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.classList.add('dragover');
+        selectFolderBtn.addEventListener('click', () => {
+            folderInput.click();
         });
-        
-        dropZone.addEventListener('dragleave', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('dragover');
-        });
-        
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('dragover');
-            
-            const items = e.dataTransfer.items;
-            if (items.length > 0) {
-                const item = items[0].webkitGetAsEntry();
-                if (item && item.isDirectory) {
-                    addConsole(`📁 Membaca folder: ${item.name}`, 'info');
-                    processDirectory(item);
-                } else {
-                    addConsole('❌ Bukan folder! Drag & drop FOLDER', 'error');
-                }
+
+        folderPicker.addEventListener('click', (e) => {
+            if (e.target !== selectFolderBtn && e.target !== folderInput) {
+                folderInput.click();
             }
         });
 
-        // ============================================
-        // PROCESS DIRECTORY - RECURSIVE
-        // ============================================
-        async function processDirectory(entry) {
-            currentFiles = [];
-            processedFiles = [];
-            replacedCount = 0;
+        folderInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
             
-            const reader = entry.createReader();
-            
-            function readAllEntries() {
-                return new Promise((resolve) => {
-                    const entries = [];
-                    
-                    function readBatch() {
-                        reader.readEntries(async (batch) => {
-                            if (batch.length > 0) {
-                                entries.push(...batch);
-                                readBatch();
-                            } else {
-                                resolve(entries);
-                            }
-                        });
-                    }
-                    
-                    readBatch();
-                });
-            }
-            
-            const entries = await readAllEntries();
-            
-            // Filter hanya file .html
-            const htmlFiles = entries.filter(e => e.isFile && e.name.toLowerCase().endsWith('.html'));
-            
-            totalFiles = htmlFiles.length;
-            addConsole(`📄 Ditemukan ${totalFiles} file .html`, 'info');
-            
-            if (totalFiles === 0) {
-                addConsole('❌ Tidak ada file .html!', 'error');
+            if (files.length === 0) {
+                addConsole('❌ Tidak ada file dipilih', 'error');
                 return;
             }
+
+            // Filter hanya file .html
+            const htmlFiles = files.filter(file => 
+                file.name.toLowerCase().endsWith('.html')
+            );
+
+            if (htmlFiles.length === 0) {
+                addConsole('❌ Tidak ada file .html dalam folder', 'error');
+                return;
+            }
+
+            addConsole(`📁 Folder dipilih: ${files[0].webkitRelativePath.split('/')[0]}`, 'success');
+            addConsole(`📄 Ditemukan ${htmlFiles.length} file .html`, 'success');
+
+            // Simpan semua file
+            allFiles = htmlFiles;
+            totalFiles = htmlFiles.length;
             
             // Tampilkan preview
             showPreview(htmlFiles);
             
             // Baca konten semua file
-            for (let i = 0; i < htmlFiles.length; i++) {
-                const file = htmlFiles[i];
-                await readFileContent(file, i, htmlFiles.length);
+            readAllFiles(htmlFiles);
+        });
+
+        // ============================================
+        // BACA KONTEN SEMUA FILE
+        // ============================================
+        async function readAllFiles(files) {
+            currentFiles = [];
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                await readFileContent(file, i, files.length);
             }
             
-            addConsole(`✅ Siap diproses - ${currentFiles.length} file', 'success');
+            addConsole(`✅ ${currentFiles.length} file siap diproses`, 'success');
         }
 
-        function readFileContent(entry, index, total) {
+        function readFileContent(file, index, total) {
             return new Promise((resolve) => {
-                entry.file((file) => {
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        currentFiles.push({
-                            name: entry.name,
-                            content: e.target.result,
-                            modified: false
-                        });
-                        
-                        // Update progress preview
-                        const progress = Math.round(((index + 1) / total) * 100);
-                        addConsole(`📖 Membaca: ${entry.name} (${index + 1}/${total})`, 'info');
-                        
-                        resolve();
-                    };
-                    reader.readAsText(file);
-                });
+                const reader = new FileReader();
+                
+                reader.onload = (e) => {
+                    currentFiles.push({
+                        name: file.name,
+                        path: file.webkitRelativePath,
+                        content: e.target.result,
+                        modified: false
+                    });
+                    
+                    resolve();
+                };
+                
+                reader.readAsText(file);
             });
         }
 
-        function showPreview(entries) {
-            fileCounter.innerHTML = `${entries.length} file .html`;
+        // ============================================
+        // TAMPILKAN PREVIEW FILE
+        // ============================================
+        function showPreview(files) {
+            fileCounter.innerHTML = `${files.length} file .html`;
             
             let html = '';
-            entries.slice(0, 20).forEach((entry, index) => {
+            files.slice(0, 20).forEach((file, index) => {
+                const fileName = file.name;
                 html += `
-                    <div class="file-item">
+                    <div class="file-item" data-index="${index}">
                         <span class="file-name">
                             <i class="fas fa-file-code" style="color: var(--primary); margin-right: 12px;"></i>
-                            ${entry.name}
+                            ${fileName}
                         </span>
                         <span class="file-status" style="background: rgba(59,130,246,0.1); color: var(--primary);">
-                            <i class="fas fa-hourglass-half"></i> Siap
+                            <i class="fas fa-hourglass-half"></i> Ready
                         </span>
                     </div>
                 `;
             });
             
-            if (entries.length > 20) {
+            if (files.length > 20) {
                 html += `
                     <div class="file-item" style="color: var(--text-secondary);">
-                        <i class="fas fa-ellipsis-h"></i> ... dan ${entries.length - 20} file lainnya
+                        <i class="fas fa-ellipsis-h"></i> ... dan ${files.length - 20} file lainnya
                     </div>
                 `;
             }
@@ -731,7 +733,7 @@
         }
 
         // ============================================
-        // REPLACE DOMAIN - WITH PROGRESS BAR
+        // REPLACE DOMAIN - PROGRESS BAR REAL-TIME
         // ============================================
         function processReplace() {
             const oldDomain = oldDomainInput.value.trim();
@@ -747,44 +749,56 @@
                 return;
             }
             
-            // Reset & Show progress
+            // Reset
             replacedCount = 0;
+            unchangedCount = 0;
             processedFiles = [];
             
+            // Show progress
             progressSection.style.display = 'block';
             progressBar.style.width = '0%';
             progressPercentDisplay.innerHTML = '0%';
             progressCurrent.innerHTML = '0';
             progressTotal.innerHTML = currentFiles.length;
-            progressModified.innerHTML = '0 modified';
+            progressModified.innerHTML = '0';
+            progressUnchanged.innerHTML = '0';
             downloadBtn.disabled = true;
             
-            addConsole(`🔄 Mulai replace "${oldDomain}" → "${newDomain}"`, 'info');
+            addConsole(`🔄 Replace "${oldDomain}" → "${newDomain}"`, 'info');
+            
+            // Escape regex
+            const escapedOldDomain = oldDomain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(escapedOldDomain, 'g');
             
             // Process setiap file
-            const regex = new RegExp(oldDomain.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
-            
             currentFiles.forEach((file, index) => {
                 const originalContent = file.content;
                 const newContent = originalContent.replace(regex, newDomain);
                 
                 const modified = originalContent !== newContent;
-                if (modified) replacedCount++;
+                
+                if (modified) {
+                    replacedCount++;
+                } else {
+                    unchangedCount++;
+                }
                 
                 processedFiles.push({
                     name: file.name,
+                    path: file.path,
                     content: newContent,
                     modified: modified
                 });
                 
-                // Update progress - REAL TIME!
+                // Update progress
                 const progress = Math.round(((index + 1) / currentFiles.length) * 100);
                 progressBar.style.width = `${progress}%`;
                 progressPercentDisplay.innerHTML = `${progress}%`;
                 progressCurrent.innerHTML = index + 1;
-                progressModified.innerHTML = `${replacedCount} modified`;
+                progressModified.innerHTML = replacedCount;
+                progressUnchanged.innerHTML = unchangedCount;
                 
-                // Update file list status
+                // Update status di preview
                 updateFileStatus(index, modified);
             });
             
@@ -792,12 +806,13 @@
             progressBar.style.width = '100%';
             progressPercentDisplay.innerHTML = '100%';
             progressCurrent.innerHTML = currentFiles.length;
-            progressModified.innerHTML = `${replacedCount} modified`;
+            progressModified.innerHTML = replacedCount;
+            progressUnchanged.innerHTML = unchangedCount;
             
             downloadBtn.disabled = false;
             
-            addConsole(`✅ SELESAI! ${replacedCount} dari ${currentFiles.length} file dimodifikasi`, 'success');
-            addConsole(`💾 Klik DOWNLOAD ZIP untuk save file hasil replace`, 'success');
+            addConsole(`✅ SELESAI! ${replacedCount} file dimodifikasi`, 'success');
+            addConsole(`💾 Klik DOWNLOAD ZIP untuk save hasil`, 'success');
         }
 
         function updateFileStatus(index, modified) {
@@ -817,7 +832,7 @@
         }
 
         // ============================================
-        // DOWNLOAD ALL FILES AS ZIP
+        // DOWNLOAD ALL FILES - ZIP
         // ============================================
         async function downloadAll() {
             if (processedFiles.length === 0) {
@@ -859,9 +874,11 @@
         }
 
         function resetAll() {
+            allFiles = [];
             currentFiles = [];
             processedFiles = [];
             replacedCount = 0;
+            unchangedCount = 0;
             totalFiles = 0;
             
             previewPanel.style.display = 'none';
@@ -873,15 +890,18 @@
             oldDomainInput.value = 'yourdomain.com';
             newDomainInput.value = 'libsrc.netlify.app';
             
-            // Clear console
+            // Reset console
             consolePanel.innerHTML = `
                 <div class="console-line">
-                    <span style="color: var(--primary);">🚀 BULK DOMAIN REPLACER V2 READY</span>
+                    <span style="color: var(--primary);">🚀 BULK DOMAIN REPLACER FINAL READY</span>
                 </div>
                 <div class="console-line">
-                    <span style="color: var(--text-secondary);">📁 Drag & drop folder untuk mulai</span>
+                    <span style="color: var(--text-secondary);">📁 Klik "PILIH FOLDER" untuk memulai</span>
                 </div>
             `;
+            
+            // Reset folder input
+            folderInput.value = '';
         }
 
         function addConsole(message, type = 'info') {
